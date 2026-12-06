@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для Лилии</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #141416;
+            color: #18181b;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+        .card {
+            background: #fdfbfc;
+            border: 1px solid #f0e6ea;
+            border-radius: 22px;
+            padding: 32px 24px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        h1 {
+            font-size: 25px;
+            font-weight: 700;
+            color: #18181b;
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+        p {
+            font-size: 16px;
+            color: #52525b;
+            line-height: 1.5;
+            margin-bottom: 26px;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn {
+            background: #e87a90;
+            color: #ffffff;
+            border: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            user-select: none;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .btn:active {
+            background: #d9657d;
+        }
+        .btn-secondary {
+            background: #f3eef0;
+            color: #3f3f46;
+        }
+        .btn-secondary:active {
+            background: #e7dfe2;
+        }
+        #noBtn {
+            background: #f3eef0;
+            color: #71717a;
+            position: relative;
+            z-index: 10;
+        }
+        .tg-copy {
+            margin-top: 16px;
+            font-size: 14px;
+            color: #71717a;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: #f7f3f5;
+            display: inline-block;
+            user-select: none;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Экран 1 -->
+    <div class="card" id="step1">
+        <h1>Привет, Лилия</h1>
+        <p>Это мини-сайт специально для тебя, потому что просто подойти в коридоре было бы слишком скучно. Ты очень красивая. Как настроение?</p>
+        <div class="btn-group">
+            <button type="button" class="btn" onclick="goNext(1, 2)">Отлично</button>
+            <button type="button" class="btn btn-secondary" onclick="goNext(1, 2)">Пойдет</button>
+        </div>
+    </div>
+
+    <!-- Экран 2 -->
+    <div class="card hidden" id="step2">
+        <h1>Тогда к делу</h1>
+        <p>Предлагаю сходить на днях попить кофе после школы. Я угощаю, пойдешь?</p>
+        <div class="btn-group">
+            <button type="button" class="btn" id="yesBtn" onclick="goNext(2, 3)">Да, пошли</button>
+            <button type="button" class="btn" id="noBtn">Нет</button>
+        </div>
+    </div>
+
+    <!-- Экран 3 -->
+    <div class="card hidden" id="step3">
+        <h1>Лучшая!</h1>
+        <p>Снизу ссылка на мой ТГ — пиши, решим, куда и когда пойдем.</p>
+        <div class="btn-group">
+            <a href="https://t.me" target="_blank" class="btn">Написать в ТГ</a>
+        </div>
+        <div class="tg-copy" id="copyBox" onclick="copyUsername()">@KirillfrB (нажми, чтобы скопировать)</div>
+    </div>
+
+    <script>
+        var phrases = ["Не туда", "Мимо", "Почти", "Не работает", "Сюда нельзя"];
+        var count = 0;
+        var yesScale = 1;
+
+        function goNext(from, to) {
+            document.getElementById('step' + from).classList.add('hidden');
+            document.getElementById('step' + to).classList.remove('hidden');
+        }
+
+        var noBtn = document.getElementById('noBtn');
+        var yesBtn = document.getElementById('yesBtn');
+
+        function moveButton(e) {
+            if (e) e.preventDefault();
+            var x = Math.floor(Math.random() * 140) - 70;
+            var y = Math.floor(Math.random() * 110) - 55;
+            noBtn.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+            noBtn.innerText = phrases[count % phrases.length];
+            count++;
+
+            if (yesScale < 1.25) {
+                yesScale += 0.05;
+                yesBtn.style.transform = 'scale(' + yesScale + ')';
+            }
+        }
+
+        noBtn.addEventListener('touchstart', moveButton, { passive: false });
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+
+        function copyUsername() {
+            var box = document.getElementById('copyBox');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText('@KirillfrB');
+            }
+            box.innerText = 'Скопировано: @KirillfrB';
+            setTimeout(function() {
+                box.innerText = '@KirillfrB (нажми, чтобы скопировать)';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
